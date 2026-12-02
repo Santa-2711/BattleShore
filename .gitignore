@@ -1,0 +1,18 @@
+# Build outputs
+/build/
+/out/
+/dist/
+*.elf
+*.self
+*.pkg
+*.o
+*.a
+*.map
+
+# Toolchain and editor files
+/ps3dev/
+/PS3DEV/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
