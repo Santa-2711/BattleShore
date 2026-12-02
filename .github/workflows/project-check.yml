@@ -1,0 +1,30 @@
+name: Project structure check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate project foundation
+        run: |
+          set -eu
+          test -s README.md
+          test -s docs/ROADMAP.md
+          test -s docs/PS3_TECHNICAL_PLAN.md
+          test -s source/README.md
+          test -s assets/README.md
+          grep -q "PlayStation 3" README.md
+          grep -q "PSL1GHT" docs/PS3_TECHNICAL_PLAN.md
+          echo "BATTLESHORE project foundation is present."
